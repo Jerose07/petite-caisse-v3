@@ -236,6 +236,17 @@ export const sessionService = {
   ): Promise<Cart> {
     try {
       const cartRef = collection(db, SESSIONS_COLLECTION, sessionId, CARTS_COLLECTION);
+
+      const sanitizedCustomerDetails = customerDetails
+        ? {
+            firstName: customerDetails.firstName,
+            lastName: customerDetails.lastName,
+            phone: customerDetails.phone,
+            paymentMethod: customerDetails.paymentMethod,
+            ...(customerDetails.email ? { email: customerDetails.email } : {}),
+          }
+        : null;
+
       const cartData = {
         name,
         items: items.map(item => ({
@@ -247,7 +258,7 @@ export const sessionService = {
         total: items.reduce((sum, item) => sum + item.quantity * item.price, 0), // Utiliser le prix modifié
         createdAt: serverTimestamp(),
         paymentMethod,
-        customerDetails: customerDetails || null,
+        customerDetails: sanitizedCustomerDetails,
       };
 
       const docRef = await addDoc(cartRef, cartData);
@@ -269,7 +280,7 @@ export const sessionService = {
         items: cartData.items,
         total: cartData.total,
         paymentMethod: cartData.paymentMethod,
-        customerDetails: cartData.customerDetails,
+        customerDetails: (customerDetails || null) as any,
         createdAt: new Date(),
       } as Cart;
     } catch (error) {
