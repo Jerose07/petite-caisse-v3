@@ -1,0 +1,34 @@
+{
+  "name": "petite-caisse-v2-new",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -H 0.0.0.0 -H 0.0.0.0",
+    "dev:mobile": "next dev -H 0.0.0.0",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "copy:wines:dry": "node scripts/copyWinesProdToTest.js",
+    "copy:wines": "node scripts/copyWinesProdToTest.js"
+  },
+  "dependencies": {
+    "@headlessui/react": "^1.7.17",
+    "@heroicons/react": "^2.0.18",
+    "@types/node": "20.10.5",
+    "@types/react": "18.2.45",
+    "@types/react-dom": "18.2.18",
+    "autoprefixer": "10.4.16",
+    "date-fns": "^4.1.0",
+    "eslint": "8.56.0",
+    "eslint-config-next": "13.4.19",
+    "firebase": "^10.7.1",
+    "firebase-admin": "^13.8.0",
+    "next": "13.4.19",
+    "postcss": "8.4.32",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "react-hot-toast": "^2.4.1",
+    "tailwindcss": "3.4.0",
+    "typescript": "5.3.3"
+  }
+}

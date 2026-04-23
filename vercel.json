@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "buildCommand": "npm run build",
+  "outputDirectory": ".next",
+  "env": {
+    "NEXT_PUBLIC_FIREBASE_API_KEY": "AIzaSyCE28X5owYejQua5qv7Xs5l3U_NZNU4ob8",
+    "NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN": "petite-caisse-v2.firebaseapp.com",
+    "NEXT_PUBLIC_FIREBASE_PROJECT_ID": "petite-caisse-v2",
+    "NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET": "petite-caisse-v2.firebasestorage.app",
+    "NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID": "167964907992",
+    "NEXT_PUBLIC_FIREBASE_APP_ID": "1:167964907992:web:e07c2331a9f4fd9250faad"
+  }
+}
