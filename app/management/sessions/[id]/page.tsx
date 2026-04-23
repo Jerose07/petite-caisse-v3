@@ -460,7 +460,9 @@ export default function SessionPage({ params }: { params: { id: string } }) {
                       {cart.items?.map((item) => (
                         <div key={item.wineId} className="flex justify-between">
                           <span>{item.wineName}</span>
-                          <span className="text-gray-500">{item.quantity}x</span>
+                          <span className="text-gray-500">
+                            {item.quantity}x {(item.priceAtSale ?? 0).toFixed(2)}€
+                          </span>
                         </div>
                       ))}
                     </div>
