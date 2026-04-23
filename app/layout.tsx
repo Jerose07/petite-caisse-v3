@@ -6,7 +6,7 @@ import './globals.css'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata = {
-  title: 'Petite Caisse V2',
+  title: 'Petite Caisse V3 test',
   description: 'Application de gestion de dégustation de vins',
 }
 
