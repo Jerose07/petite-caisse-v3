@@ -12,7 +12,7 @@ import {
   serverTimestamp,
   DocumentReference,
 } from 'firebase/firestore';
-import { Session, Cart, CartItem, Location, PaymentMethod } from '@/types/session';
+import { Session, Cart, CartItem, Location, PaymentMethod, CustomerDetails } from '@/types/session';
 import { wineService } from './wineService';
 
 const SESSIONS_COLLECTION = 'sessions';
@@ -227,7 +227,13 @@ export const sessionService = {
     }
   },
 
-  async createCart(sessionId: string, name: string, items: CartItem[], paymentMethod: PaymentMethod): Promise<Cart> {
+  async createCart(
+    sessionId: string,
+    name: string,
+    items: CartItem[],
+    paymentMethod: PaymentMethod,
+    customerDetails?: CustomerDetails
+  ): Promise<Cart> {
     try {
       const cartRef = collection(db, SESSIONS_COLLECTION, sessionId, CARTS_COLLECTION);
       const cartData = {
@@ -241,6 +247,7 @@ export const sessionService = {
         total: items.reduce((sum, item) => sum + item.quantity * item.price, 0), // Utiliser le prix modifié
         createdAt: serverTimestamp(),
         paymentMethod,
+        customerDetails: customerDetails || null,
       };
 
       const docRef = await addDoc(cartRef, cartData);
@@ -258,7 +265,12 @@ export const sessionService = {
 
       return {
         id: docRef.id,
-        ...cartData,
+        name: cartData.name,
+        items: cartData.items,
+        total: cartData.total,
+        paymentMethod: cartData.paymentMethod,
+        customerDetails: cartData.customerDetails,
+        createdAt: new Date(),
       } as Cart;
     } catch (error) {
       console.error('Error creating cart:', error);

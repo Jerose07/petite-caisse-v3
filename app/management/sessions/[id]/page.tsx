@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { sessionService } from '@/services/sessionService';
 import { wineService } from '@/services/wineService';
-import { Session, CartItem, SessionSample, PaymentMethod } from '@/types/session';
+import { Session, CartItem, SessionSample, PaymentMethod, CustomerDetails } from '@/types/session';
 import { Wine } from '@/types/wine';
 import { Dialog } from '@headlessui/react';
 import CartSidebar from '@/components/CartSidebar';
@@ -141,7 +141,7 @@ export default function SessionPage({ params }: { params: { id: string } }) {
     toast.success('Vin ajouté au panier');
   };
 
-  const handleCustomerDetailsSubmit = async (details: { firstName: string; lastName: string; paymentMethod: PaymentMethod }) => {
+  const handleCustomerDetailsSubmit = async (details: CustomerDetails) => {
     try {
       const customerName = details.firstName || details.lastName
         ? `${details.firstName} ${details.lastName}`.trim()
@@ -151,7 +151,8 @@ export default function SessionPage({ params }: { params: { id: string } }) {
         sessionId!,
         customerName,
         cartItems,
-        details.paymentMethod
+        details.paymentMethod,
+        details
       );
       toast.success('Panier créé avec succès');
       setCartItems([]);
@@ -423,7 +424,14 @@ export default function SessionPage({ params }: { params: { id: string } }) {
                     className="bg-white rounded-lg shadow p-4 hover:shadow-lg transition-shadow"
                   >
                     <div className="flex justify-between items-start mb-2">
-                      <h3 className="font-medium !text-black">{cart.name}</h3>
+                      <div>
+                        <h3 className="font-medium !text-black">{cart.name}</h3>
+                        {cart.customerDetails?.phone && (
+                          <div className="text-xs text-gray-500">
+                            {cart.customerDetails.phone}
+                          </div>
+                        )}
+                      </div>
                       <div className="flex items-start gap-2">
                         <div className="flex flex-col items-end">
                           <div className="flex items-center gap-2">
