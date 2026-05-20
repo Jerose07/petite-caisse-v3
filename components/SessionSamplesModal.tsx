@@ -4,11 +4,15 @@ import { useEffect, useState } from 'react';
 import { wineService } from '@/services/wineService';
 import toast from 'react-hot-toast';
 
+export interface SampleSelection extends Wine {
+  quantity: number;
+}
+
 interface Props {
   isOpen: boolean;
   onClose: () => void;
-  onSave: (samples: Wine[]) => void;
-  selectedSamples?: Wine[];
+  onSave: (samples: SampleSelection[]) => void;
+  selectedSamples?: SampleSelection[];
 }
 
 export default function SessionSamplesModal({
@@ -59,9 +63,23 @@ export default function SessionSamplesModal({
     } else {
       onSave([
         ...selectedSamples,
-        wine,
+        {
+          ...wine,
+          quantity: 1,
+        },
       ]);
     }
+  };
+
+  const updateQuantity = (wineId: string, quantity: number) => {
+    if (quantity <= 0) {
+      onSave(selectedSamples.filter(s => s.id !== wineId));
+      return;
+    }
+
+    onSave(selectedSamples.map(sample =>
+      sample.id === wineId ? { ...sample, quantity } : sample
+    ));
   };
 
   const handleSave = () => {
@@ -94,22 +112,46 @@ export default function SessionSamplesModal({
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {wines.map((wine) => {
-                        const isSelected = selectedSamples.some(s => s.id === wine.id);
+                        const selectedSample = selectedSamples.find(s => s.id === wine.id);
+                        const isSelected = Boolean(selectedSample);
                         return (
-                          <button
+                          <div
                             key={wine.id}
-                            onClick={() => toggleWine(wine)}
                             className={`flex items-center justify-between p-2 rounded-md text-left ${
                               isSelected
                                 ? 'bg-emerald-600 text-white'
                                 : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-50'
                             }`}
                           >
-                            <span className="flex-1">{wine.name}</span>
-                            <span className="text-sm">
-                              {isSelected ? '✓' : ''}
-                            </span>
-                          </button>
+                            <button
+                              type="button"
+                              onClick={() => toggleWine(wine)}
+                              className="flex-1 text-left"
+                            >
+                              {wine.name}
+                            </button>
+                            {isSelected && (
+                              <div className="flex items-center gap-2 ml-3">
+                                <button
+                                  type="button"
+                                  onClick={() => updateQuantity(wine.id, (selectedSample?.quantity || 1) - 1)}
+                                  className="w-7 h-7 rounded bg-white text-emerald-700 font-bold"
+                                >
+                                  -
+                                </button>
+                                <span className="min-w-[1.5rem] text-center font-medium">
+                                  {selectedSample?.quantity || 1}
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() => updateQuantity(wine.id, (selectedSample?.quantity || 1) + 1)}
+                                  className="w-7 h-7 rounded bg-white text-emerald-700 font-bold"
+                                >
+                                  +
+                                </button>
+                              </div>
+                            )}
+                          </div>
                         );
                       })}
                     </div>

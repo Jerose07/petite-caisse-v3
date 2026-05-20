@@ -178,13 +178,14 @@ export default function SessionSummaryModal({
       console.log(`Sample ${sample.name}:`);
       console.log(`- Prix d'achat HT du catalogue: ${purchasePriceHT}`);
       console.log(`- Prix de vente TTC: ${sample.purchasePriceHT}`);
+      console.log(`- Quantité: ${sample.quantity || 1}`);
 
       // Prix TTC = Prix d'achat HT * 1.2
       const purchasePriceTTC = purchasePriceHT * 1.2;
       console.log(`- Prix d'achat TTC: ${purchasePriceTTC}`);
 
       // On déduit le prix d'achat TTC
-      return total - purchasePriceTTC;
+      return total - (purchasePriceTTC * (sample.quantity || 1));
     }, 0);
 
     console.log('Total TTC des échantillons (déduit):', total);

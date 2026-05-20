@@ -10,7 +10,7 @@ import { Dialog } from '@headlessui/react';
 import CartSidebar from '@/components/CartSidebar';
 import toast from 'react-hot-toast';
 import SessionSummaryModal from '@/components/SessionSummaryModal';
-import SessionSamplesModal from '@/components/SessionSamplesModal';
+import SessionSamplesModal, { SampleSelection } from '@/components/SessionSamplesModal';
 import { format } from 'date-fns';
 import { fr } from 'date-fns/locale';
 import Title from '@/components/Title';
@@ -224,13 +224,14 @@ export default function SessionPage({ params }: { params: { id: string } }) {
     return labels[method] || method;
   };
 
-  const onSave = async (wines: Wine[]) => {
+  const onSave = async (wines: SampleSelection[]) => {
     try {
       const samples: SessionSample[] = wines.map(wine => ({
         wineId: wine.id,
         producerId: wine.producer,
         purchasePriceHT: wine.price,
-        name: wine.name
+        name: wine.name,
+        quantity: wine.quantity || 1,
       }));
       await sessionService.updateSession(sessionId!, { samples });
       setSession(prev => prev ? { ...prev, samples } : null);
@@ -380,7 +381,8 @@ export default function SessionPage({ params }: { params: { id: string } }) {
                 stock: 0,    // mais ne sont pas utilisés dans ce contexte
                 description: '',
                 createdAt: new Date(),
-                updatedAt: new Date()
+                updatedAt: new Date(),
+                quantity: sample.quantity || 1,
               })) || []}
             />
           </>

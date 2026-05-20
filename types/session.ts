@@ -43,6 +43,7 @@ export interface SessionSample {
   producerId: string;
   name: string;
   purchasePriceHT: number;
+  quantity?: number;
 }
 
 export interface Session {
