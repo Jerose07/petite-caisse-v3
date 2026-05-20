@@ -26,8 +26,25 @@ export default function CataloguePage() {
     }
   };
 
+  const handleDeleteProducer = async (producer: string) => {
+    const producerWines = wines.filter(wine => wine.producer.toUpperCase() === producer);
+    const confirmed = confirm(
+      `Attention : vous allez supprimer le producteur "${producer}" et ses ${producerWines.length} référence(s).\n\nCette action est irréversible.\n\nConfirmer la suppression ?`
+    );
+
+    if (!confirmed) return;
+
+    try {
+      await Promise.all(producerWines.map(wine => wineService.deleteWine(wine.id)));
+      toast.success('Producteur supprimé avec succès');
+      await loadWines();
+    } catch (error) {
+      toast.error('Erreur lors de la suppression du producteur');
+    }
+  };
+
   // Grouper les vins par producteur
-  const producers = [...new Set(wines.map(wine => wine.producer.toUpperCase()))].sort();
+  const producers = Array.from(new Set(wines.map(wine => wine.producer.toUpperCase()))).sort();
 
   if (loading) {
     return (
@@ -57,18 +74,29 @@ export default function CataloguePage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {producers.map((producer) => (
-            <button
+            <div
               key={producer}
-              onClick={() => router.push(`/management/catalogue/${encodeURIComponent(producer)}`)}
-              className="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-all duration-200 border border-emerald-100 hover:border-emerald-200 text-left group"
+              className="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-all duration-200 border border-emerald-100 hover:border-emerald-200 group"
             >
-              <h3 className="text-lg font-medium text-emerald-800 group-hover:text-emerald-600 transition-colors">
-                {producer}
-              </h3>
-              <p className="text-sm text-emerald-600 mt-2">
-                {wines.filter(w => w.producer.toUpperCase() === producer).length} vins
-              </p>
-            </button>
+              <button
+                onClick={() => router.push(`/management/catalogue/${encodeURIComponent(producer)}`)}
+                className="w-full text-left"
+              >
+                <h3 className="text-lg font-medium text-emerald-800 group-hover:text-emerald-600 transition-colors">
+                  {producer}
+                </h3>
+                <p className="text-sm text-emerald-600 mt-2">
+                  {wines.filter(w => w.producer.toUpperCase() === producer).length} vins
+                </p>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleDeleteProducer(producer)}
+                className="mt-4 w-full px-3 py-2 text-sm font-medium text-red-600 bg-red-50 rounded-md hover:bg-red-100"
+              >
+                Supprimer le producteur
+              </button>
+            </div>
           ))}
         </div>
 
