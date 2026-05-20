@@ -60,7 +60,7 @@ export default function AddWinePage() {
                 required
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="w-full rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500"
+                className="w-full rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 text-gray-900 placeholder-gray-400"
               />
             </div>
 
@@ -73,7 +73,7 @@ export default function AddWinePage() {
                 required
                 value={formData.producer}
                 onChange={(e) => setFormData({ ...formData, producer: e.target.value })}
-                className="w-full rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500"
+                className="w-full rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 text-gray-900 placeholder-gray-400"
               />
             </div>
 
@@ -87,7 +87,7 @@ export default function AddWinePage() {
                   required
                   value={formData.vintage}
                   onChange={(e) => setFormData({ ...formData, vintage: parseInt(e.target.value) })}
-                  className="w-full rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500"
+                  className="w-full rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 text-gray-900 placeholder-gray-400"
                 />
               </div>
 
@@ -101,7 +101,7 @@ export default function AddWinePage() {
                   step="0.01"
                   value={formData.price}
                   onChange={(e) => setFormData({ ...formData, price: parseFloat(e.target.value) })}
-                  className="w-full rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500"
+                  className="w-full rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 text-gray-900 placeholder-gray-400"
                 />
               </div>
 
@@ -115,7 +115,7 @@ export default function AddWinePage() {
                   step="0.01"
                   value={formData.purchasePrice}
                   onChange={(e) => setFormData({ ...formData, purchasePrice: parseFloat(e.target.value) })}
-                  className="w-full rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500"
+                  className="w-full rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 text-gray-900 placeholder-gray-400"
                 />
               </div>
 
@@ -128,7 +128,7 @@ export default function AddWinePage() {
                   required
                   value={formData.stock}
                   onChange={(e) => setFormData({ ...formData, stock: parseInt(e.target.value) })}
-                  className="w-full rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500"
+                  className="w-full rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 text-gray-900 placeholder-gray-400"
                 />
               </div>
             </div>
@@ -140,7 +140,7 @@ export default function AddWinePage() {
               <textarea
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                className="w-full rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500"
+                className="w-full rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 text-gray-900 placeholder-gray-400"
                 rows={3}
               />
             </div>

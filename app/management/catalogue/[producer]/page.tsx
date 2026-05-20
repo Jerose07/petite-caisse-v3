@@ -111,7 +111,7 @@ export default function ProducerWinesPage({ params }: { params: { producer: stri
                           type="text"
                           value={editingWine.name}
                           onChange={(e) => setEditingWine({ ...editingWine, name: e.target.value })}
-                          className="w-full rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500"
+                          className="w-full rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 text-gray-900 placeholder-gray-400"
                         />
                       </div>
                       <div>
@@ -122,7 +122,7 @@ export default function ProducerWinesPage({ params }: { params: { producer: stri
                           type="number"
                           value={editingWine.vintage}
                           onChange={(e) => setEditingWine({ ...editingWine, vintage: parseInt(e.target.value) })}
-                          className="w-full rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500"
+                          className="w-full rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 text-gray-900 placeholder-gray-400"
                         />
                       </div>
                       <div>
@@ -134,7 +134,7 @@ export default function ProducerWinesPage({ params }: { params: { producer: stri
                           step="0.01"
                           value={editingWine.price}
                           onChange={(e) => setEditingWine({ ...editingWine, price: parseFloat(e.target.value) })}
-                          className="w-full rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500"
+                          className="w-full rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 text-gray-900 placeholder-gray-400"
                         />
                       </div>
                       <div>
@@ -146,7 +146,7 @@ export default function ProducerWinesPage({ params }: { params: { producer: stri
                           step="0.01"
                           value={editingWine.purchasePrice}
                           onChange={(e) => setEditingWine({ ...editingWine, purchasePrice: parseFloat(e.target.value) })}
-                          className="w-full rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500"
+                          className="w-full rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 text-gray-900 placeholder-gray-400"
                         />
                       </div>
                       <div>
@@ -157,7 +157,7 @@ export default function ProducerWinesPage({ params }: { params: { producer: stri
                           type="number"
                           value={editingWine.stock}
                           onChange={(e) => setEditingWine({ ...editingWine, stock: parseInt(e.target.value) })}
-                          className="w-full rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500"
+                          className="w-full rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 text-gray-900 placeholder-gray-400"
                         />
                       </div>
                     </div>
@@ -168,7 +168,7 @@ export default function ProducerWinesPage({ params }: { params: { producer: stri
                       <textarea
                         value={editingWine.description || ''}
                         onChange={(e) => setEditingWine({ ...editingWine, description: e.target.value })}
-                        className="w-full rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500"
+                        className="w-full rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 text-gray-900 placeholder-gray-400"
                         rows={2}
                       />
                     </div>

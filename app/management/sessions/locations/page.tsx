@@ -112,7 +112,7 @@ export default function LocationsPage() {
                   value={newLocationName}
                   onChange={(e) => setNewLocationName(e.target.value)}
                   placeholder="Nom du lieu"
-                  className="flex-1 rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500"
+                  className="flex-1 rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 text-gray-900 placeholder-gray-400"
                 />
               </div>
               <div className="flex gap-2">
@@ -123,7 +123,7 @@ export default function LocationsPage() {
                   placeholder="Coût du carburant"
                   min="0"
                   step="1"
-                  className="flex-1 rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500"
+                  className="flex-1 rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 text-gray-900 placeholder-gray-400"
                 />
                 <button
                   onClick={handleCreateLocation}
@@ -154,7 +154,7 @@ export default function LocationsPage() {
                           ...editingLocation,
                           name: e.target.value
                         })}
-                        className="flex-1 rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500"
+                        className="flex-1 rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 text-gray-900 placeholder-gray-400"
                       />
                       <input
                         type="number"
@@ -168,7 +168,7 @@ export default function LocationsPage() {
                         }}
                         min="0"
                         step="1"
-                        className="w-32 rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500"
+                        className="w-32 rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 text-gray-900 placeholder-gray-400"
                       />
                       <div className="flex gap-2">
                         <button
