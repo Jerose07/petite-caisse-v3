@@ -99,6 +99,7 @@ export default function SessionSummaryModal({
   const wineTotals = {} as { [key: string]: { total: number; quantity: number; name: string } };
   let totalBottles = 0;
   let totalTerroirProducts = 0;
+  let totalSaucisson = 0;
 
   (carts || []).forEach((cart) => {
     console.log('Cart items:', cart.items);
@@ -112,7 +113,10 @@ export default function SessionSummaryModal({
 
       // Compter séparément les bouteilles et les produits de terroir
       const producer = getProducerForItem(item);
-      if (producer === 'PRODUITS DE TERROIRS') {
+      const normalizedProducer = producer?.trim().toUpperCase();
+      if (normalizedProducer === 'SAUCISSON') {
+        totalSaucisson += item.quantity;
+      } else if (normalizedProducer === 'PRODUITS DE TERROIRS') {
         totalTerroirProducts += item.quantity;
       } else {
         totalBottles += item.quantity;
@@ -244,6 +248,11 @@ export default function SessionSummaryModal({
                       Produits Terroirs : {totalTerroirProducts}
                     </div>
                   )}
+                  {totalSaucisson > 0 && (
+                    <div className="text-emerald-600 font-medium">
+                      Saucisson : {totalSaucisson}
+                    </div>
+                  )}
                 </div>
                 <div className="flex flex-col items-end gap-2">
                   {paymentTotals['card'] > 0 && (
@@ -284,6 +293,11 @@ export default function SessionSummaryModal({
                 {totalTerroirProducts > 0 && (
                   <span className="text-emerald-600 font-medium">
                     Produits Terroirs : {totalTerroirProducts}
+                  </span>
+                )}
+                {totalSaucisson > 0 && (
+                  <span className="text-emerald-600 font-medium">
+                    Saucisson : {totalSaucisson}
                   </span>
                 )}
               </div>
