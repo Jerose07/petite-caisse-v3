@@ -160,7 +160,7 @@ export default function LocationsPage() {
                   className="py-3 flex justify-between items-center"
                 >
                   {editingLocation?.id === location.id ? (
-                    <div className="flex-1 flex gap-4 items-center">
+                    <div className="flex-1 flex flex-col sm:flex-row gap-3 sm:gap-4 sm:items-center">
                       <input
                         type="text"
                         value={editingLocation.name}
@@ -168,7 +168,7 @@ export default function LocationsPage() {
                           ...editingLocation,
                           name: e.target.value
                         })}
-                        className="flex-1 rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 text-gray-900 placeholder-gray-400"
+                        className="w-full sm:flex-1 rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 text-gray-900 placeholder-gray-400"
                       />
                       <input
                         type="number"
@@ -182,7 +182,7 @@ export default function LocationsPage() {
                         }}
                         min="0"
                         step="1"
-                        className="w-32 rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 text-gray-900 placeholder-gray-400"
+                        className="w-full sm:w-32 rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 text-gray-900 placeholder-gray-400"
                       />
                       <select
                         value={editingLocation.type || 'market'}
@@ -190,21 +190,21 @@ export default function LocationsPage() {
                           ...editingLocation,
                           type: e.target.value as Location['type']
                         })}
-                        className="w-44 rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 text-gray-900"
+                        className="w-full sm:w-44 rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 text-gray-900"
                       >
                         <option value="market">Marché / Camping</option>
                         <option value="home">Domicile</option>
                       </select>
-                      <div className="flex gap-2">
+                      <div className="flex flex-col sm:flex-row gap-2">
                         <button
                           onClick={handleUpdateLocation}
-                          className="px-3 py-1 bg-emerald-600 text-white text-sm rounded-md hover:bg-emerald-700 transition-colors duration-200"
+                          className="w-full sm:w-auto px-3 py-1 bg-emerald-600 text-white text-sm rounded-md hover:bg-emerald-700 transition-colors duration-200"
                         >
                           Enregistrer
                         </button>
                         <button
                           onClick={() => setEditingLocation(null)}
-                          className="px-3 py-1 bg-gray-500 text-white text-sm rounded-md hover:bg-gray-600 transition-colors duration-200"
+                          className="w-full sm:w-auto px-3 py-1 bg-gray-500 text-white text-sm rounded-md hover:bg-gray-600 transition-colors duration-200"
                         >
                           Annuler
                         </button>
