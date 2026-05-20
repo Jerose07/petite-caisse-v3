@@ -33,6 +33,7 @@ export default function SessionPage({ params }: { params: { id: string } }) {
   const [showSummary, setShowSummary] = useState(false);
   const [showSamples, setShowSamples] = useState(false);
   const [showAllCarts, setShowAllCarts] = useState(false);
+  const [showSessionTotal, setShowSessionTotal] = useState(false);
 
   useEffect(() => {
     loadSession();
@@ -393,9 +394,13 @@ export default function SessionPage({ params }: { params: { id: string } }) {
               <Title className="text-2xl font-bold !text-black">
                 Session: {session?.location?.name}
               </Title>
-              <div className="text-xl font-semibold text-emerald-600 -mr-2 whitespace-nowrap">
-                Total: {session?.total?.toFixed(2) || '0.00'} €
-              </div>
+              <button
+                type="button"
+                onClick={() => setShowSessionTotal(!showSessionTotal)}
+                className="text-xl font-semibold text-emerald-600 -mr-2 whitespace-nowrap"
+              >
+                Total: {showSessionTotal ? `${session?.total?.toFixed(2) || '0.00'} €` : '*****'}
+              </button>
             </div>
 
             {/* Liste des paniers - visible uniquement quand aucun producteur n'est sélectionné */}
