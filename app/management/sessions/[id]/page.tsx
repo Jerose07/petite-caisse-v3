@@ -34,6 +34,7 @@ export default function SessionPage({ params }: { params: { id: string } }) {
   const [showSamples, setShowSamples] = useState(false);
   const [showAllCarts, setShowAllCarts] = useState(false);
   const [showSessionTotal, setShowSessionTotal] = useState(false);
+  const hiddenHomeProducers = ['PRODUITS DE TERROIRS', 'SAUCISSON'];
 
   useEffect(() => {
     loadSession();
@@ -69,6 +70,10 @@ export default function SessionPage({ params }: { params: { id: string } }) {
       const allWines = await wineService.getAllWines();
       const producerSet = new Set<string>();
       allWines.forEach(wine => producerSet.add(wine.producer));
+      const sessionData = await sessionService.getSession(params.id);
+      const filteredProducers = Array.from(producerSet).filter(producer =>
+        sessionData.location?.type !== 'home' || !hiddenHomeProducers.includes(producer.toUpperCase())
+      );
       const priorityProducers = [
         'OB LC',
         'BRASSERIE DES RIEUX',
@@ -76,7 +81,7 @@ export default function SessionPage({ params }: { params: { id: string } }) {
         '0A SOURCE'
       ];
       
-      const uniqueProducers = Array.from(producerSet);
+      const uniqueProducers = filteredProducers;
       setProducers(uniqueProducers.sort((a, b) => {
         // Si les deux producteurs sont prioritaires, on les trie par ordre alphabétique
         const aIsPriority = priorityProducers.includes(a);

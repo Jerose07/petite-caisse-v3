@@ -27,22 +27,25 @@ export const sessionService = {
       id: doc.id,
       name: doc.data().name || '',
       fuelCost: Number(doc.data().fuelCost) || 0,
+      type: doc.data().type || 'market',
       createdAt: doc.data().createdAt?.toDate() || new Date(),
     }));
   },
 
-  async createLocation(name: string, fuelCost: number = 0): Promise<Location> {
+  async createLocation(name: string, fuelCost: number = 0, type: Location['type'] = 'market'): Promise<Location> {
     const locationsRef = collection(db, LOCATIONS_COLLECTION);
     const docRef = await addDoc(locationsRef, {
       name,
       fuelCost,
+      type,
       createdAt: serverTimestamp(),
     });
     return {
       id: docRef.id,
       name,
       fuelCost,
-      createdAt: new Date().toISOString(),
+      type,
+      createdAt: new Date(),
     };
   },
 
@@ -53,6 +56,7 @@ export const sessionService = {
     const updateData = {
       ...(updates.name && { name: updates.name }),
       ...(typeof updates.fuelCost === 'number' && { fuelCost: updates.fuelCost }),
+      ...(updates.type && { type: updates.type }),
       updatedAt: serverTimestamp(),
     };
     

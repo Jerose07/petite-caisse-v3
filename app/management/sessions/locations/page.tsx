@@ -10,6 +10,7 @@ export default function LocationsPage() {
   const [locations, setLocations] = useState<Location[]>([]);
   const [newLocationName, setNewLocationName] = useState('');
   const [newLocationFuelCost, setNewLocationFuelCost] = useState<number>(0);
+  const [newLocationType, setNewLocationType] = useState<Location['type']>('market');
   const [editingLocation, setEditingLocation] = useState<Location | null>(null);
   const router = useRouter();
 
@@ -38,10 +39,11 @@ export default function LocationsPage() {
     }
 
     try {
-      await sessionService.createLocation(newLocationName.trim(), newLocationFuelCost);
+      await sessionService.createLocation(newLocationName.trim(), newLocationFuelCost, newLocationType);
       toast.success('Lieu ajouté avec succès');
       setNewLocationName('');
       setNewLocationFuelCost(0);
+      setNewLocationType('market');
       loadLocations();
     } catch (error) {
       toast.error('Erreur lors de la création du lieu');
@@ -58,12 +60,14 @@ export default function LocationsPage() {
     try {
       console.log('Updating location with:', {
         name: editingLocation.name,
-        fuelCost: editingLocation.fuelCost
+        fuelCost: editingLocation.fuelCost,
+        type: editingLocation.type || 'market'
       });
       
       await sessionService.updateLocation(editingLocation.id, {
         name: editingLocation.name,
-        fuelCost: Number(editingLocation.fuelCost) // Assurons-nous que c'est un nombre
+        fuelCost: Number(editingLocation.fuelCost), // Assurons-nous que c'est un nombre
+        type: editingLocation.type || 'market'
       });
       toast.success('Lieu modifié avec succès');
       setEditingLocation(null);
@@ -114,6 +118,16 @@ export default function LocationsPage() {
                   placeholder="Nom du lieu"
                   className="flex-1 rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 text-gray-900 placeholder-gray-400"
                 />
+              </div>
+              <div className="flex gap-2">
+                <select
+                  value={newLocationType}
+                  onChange={(e) => setNewLocationType(e.target.value as Location['type'])}
+                  className="flex-1 rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 text-gray-900"
+                >
+                  <option value="market">Marché / Camping</option>
+                  <option value="home">Domicile</option>
+                </select>
               </div>
               <div className="flex gap-2">
                 <input
@@ -170,6 +184,17 @@ export default function LocationsPage() {
                         step="1"
                         className="w-32 rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 text-gray-900 placeholder-gray-400"
                       />
+                      <select
+                        value={editingLocation.type || 'market'}
+                        onChange={(e) => setEditingLocation({
+                          ...editingLocation,
+                          type: e.target.value as Location['type']
+                        })}
+                        className="w-44 rounded-md border-emerald-200 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 text-gray-900"
+                      >
+                        <option value="market">Marché / Camping</option>
+                        <option value="home">Domicile</option>
+                      </select>
                       <div className="flex gap-2">
                         <button
                           onClick={handleUpdateLocation}
@@ -189,6 +214,9 @@ export default function LocationsPage() {
                     <>
                       <span className="text-emerald-800">{location.name}</span>
                       <div className="flex items-center gap-4">
+                        <span className="text-sm text-emerald-600">
+                          {location.type === 'home' ? 'Domicile' : 'Marché / Camping'}
+                        </span>
                         <span className="text-sm text-emerald-600">
                           Carburant : {location.fuelCost}€
                         </span>
