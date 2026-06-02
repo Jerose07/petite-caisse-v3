@@ -34,7 +34,7 @@ export default function SessionPage({ params }: { params: { id: string } }) {
   const [showSamples, setShowSamples] = useState(false);
   const [showAllCarts, setShowAllCarts] = useState(false);
   const [showSessionTotal, setShowSessionTotal] = useState(false);
-  const hiddenHomeProducers = ['PRODUITS DE TERROIRS', 'SAUCISSON'];
+  const hiddenHomeProducers = ['0A SOURCE', 'BRASSERIE DES RIEUX', '0A CIRCUS', '0L LC', 'CUBI'];
   const giteSourceProducers = ['0A SOURCE', 'SAUCISSON', 'DOMAINE LES TERRIERS'];
   const marketProducers = ['BRASSERIE DES RIEUX', 'PRODUITS DE TERROIRS', '0B LC', "L'HARMONIEUX", 'SAUCISSON'];
 
