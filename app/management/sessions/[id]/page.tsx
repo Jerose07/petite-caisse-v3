@@ -36,6 +36,7 @@ export default function SessionPage({ params }: { params: { id: string } }) {
   const [showSessionTotal, setShowSessionTotal] = useState(false);
   const hiddenHomeProducers = ['PRODUITS DE TERROIRS', 'SAUCISSON'];
   const giteSourceProducers = ['0A SOURCE', 'SAUCISSON', 'DOMAINE LES TERRIERS'];
+  const marketProducers = ['BRASSERIE DES RIEUX', 'PRODUITS DE TERROIRS', '0B LC', "L'HARMONIEUX", 'SAUCISSON'];
 
   useEffect(() => {
     loadSession();
@@ -76,6 +77,9 @@ export default function SessionPage({ params }: { params: { id: string } }) {
         const normalizedProducer = producer.toUpperCase();
         if (sessionData.location?.type === 'gite_source') {
           return giteSourceProducers.includes(normalizedProducer);
+        }
+        if (!sessionData.location?.type || sessionData.location.type === 'market') {
+          return marketProducers.includes(normalizedProducer);
         }
         return sessionData.location?.type !== 'home' || !hiddenHomeProducers.includes(normalizedProducer);
       });
