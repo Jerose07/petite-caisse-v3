@@ -217,7 +217,8 @@ export default function SessionSummaryModal({
 
   const totalAmount = grandTotal;
   const purchaseTotalTTC = calculatePurchaseTotalTTC();
-  const salesCoefficient = totalAmount > 0 ? (purchaseTotalTTC / totalAmount) * 100 : 0;
+  const netMargin = totalAmount - purchaseTotalTTC - (location?.fuelCost || 0) - calculateCBFees() - calculateUrssafFees() - calculateSamplesTotalTTC();
+  const salesCoefficient = totalAmount > 0 ? (netMargin / totalAmount) * 100 : 0;
   const cartItems = (carts || []).reduce<CartItem[]>((acc, cart) => acc.concat(cart.items || []), []);
 
   return (
@@ -379,9 +380,6 @@ export default function SessionSummaryModal({
                     <div className="text-sm text-emerald-700">
                       Prix d'achat TTC
                     </div>
-                    <div className="text-sm text-emerald-700">
-                      Coefficient de vente
-                    </div>
                     <div className="text-sm font-medium text-emerald-800">
                       Marge brute
                     </div>
@@ -406,6 +404,9 @@ export default function SessionSummaryModal({
                     <div className="text-sm font-medium text-emerald-800">
                       Marge nette
                     </div>
+                    <div className="text-sm font-medium text-emerald-800">
+                      Coefficient de vente
+                    </div>
                     <div className="pt-2 mt-2 border-t border-emerald-200 text-sm font-medium text-emerald-800">
                       Marge nette hors espèces
                     </div>
@@ -416,9 +417,6 @@ export default function SessionSummaryModal({
                     </div>
                     <div className="text-sm text-emerald-700 whitespace-nowrap">
                       {formatPrice(purchaseTotalTTC)}
-                    </div>
-                    <div className="text-sm text-emerald-700 whitespace-nowrap">
-                      {salesCoefficient.toFixed(2)}%
                     </div>
                     <div className="text-sm font-medium text-emerald-800 whitespace-nowrap">
                       {formatPrice(totalAmount - purchaseTotalTTC)}
@@ -442,14 +440,10 @@ export default function SessionSummaryModal({
                       </div>
                     )}
                     <div className="text-sm font-medium text-emerald-800 whitespace-nowrap">
-                      {formatPrice(
-                        totalAmount - 
-                        purchaseTotalTTC - 
-                        (location?.fuelCost || 0) -
-                        calculateCBFees() -
-                        calculateUrssafFees() -
-                        calculateSamplesTotalTTC()
-                      )}€
+                      {formatPrice(netMargin)}
+                    </div>
+                    <div className="text-sm font-medium text-emerald-800 whitespace-nowrap">
+                      {salesCoefficient.toFixed(2)}%
                     </div>
                     <div className="pt-2 mt-2 border-t border-emerald-200 text-sm font-medium text-emerald-800 whitespace-nowrap">
                       {formatPrice(
@@ -459,7 +453,7 @@ export default function SessionSummaryModal({
                         calculateCBFees() -
                         calculateUrssafFeesWithoutCash() -
                         calculateSamplesTotalTTC()
-                      )}€
+                      )}
                     </div>
                   </div>
                 </div>
