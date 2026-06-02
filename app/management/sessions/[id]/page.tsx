@@ -35,6 +35,7 @@ export default function SessionPage({ params }: { params: { id: string } }) {
   const [showAllCarts, setShowAllCarts] = useState(false);
   const [showSessionTotal, setShowSessionTotal] = useState(false);
   const hiddenHomeProducers = ['PRODUITS DE TERROIRS', 'SAUCISSON'];
+  const giteSourceProducers = ['0A SOURCE', 'SAUCISSON', 'DOMAINE LES TERRIERS'];
 
   useEffect(() => {
     loadSession();
@@ -71,9 +72,13 @@ export default function SessionPage({ params }: { params: { id: string } }) {
       const producerSet = new Set<string>();
       allWines.forEach(wine => producerSet.add(wine.producer));
       const sessionData = await sessionService.getSession(params.id);
-      const filteredProducers = Array.from(producerSet).filter(producer =>
-        sessionData.location?.type !== 'home' || !hiddenHomeProducers.includes(producer.toUpperCase())
-      );
+      const filteredProducers = Array.from(producerSet).filter(producer => {
+        const normalizedProducer = producer.toUpperCase();
+        if (sessionData.location?.type === 'gite_source') {
+          return giteSourceProducers.includes(normalizedProducer);
+        }
+        return sessionData.location?.type !== 'home' || !hiddenHomeProducers.includes(normalizedProducer);
+      });
       const priorityProducers = [
         'OB LC',
         'BRASSERIE DES RIEUX',
