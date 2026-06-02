@@ -32,7 +32,7 @@ export default function LoginPage() {
       <div className="max-w-md w-full space-y-8">
         <div>
           <h2 className="mt-6 text-center text-3xl font-extrabold text-emerald-800">
-            Petite Caisse V2
+            Petite Caisse V3
           </h2>
           <p className="mt-2 text-center text-sm text-emerald-600">
             Connexion à votre compte
