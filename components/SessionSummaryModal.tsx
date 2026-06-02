@@ -216,6 +216,8 @@ export default function SessionSummaryModal({
   };
 
   const totalAmount = grandTotal;
+  const purchaseTotalTTC = calculatePurchaseTotalTTC();
+  const salesCoefficient = totalAmount > 0 ? (purchaseTotalTTC / totalAmount) * 100 : 0;
   const cartItems = (carts || []).reduce<CartItem[]>((acc, cart) => acc.concat(cart.items || []), []);
 
   return (
@@ -377,6 +379,9 @@ export default function SessionSummaryModal({
                     <div className="text-sm text-emerald-700">
                       Prix d'achat TTC
                     </div>
+                    <div className="text-sm text-emerald-700">
+                      Coefficient de vente
+                    </div>
                     <div className="text-sm font-medium text-emerald-800">
                       Marge brute
                     </div>
@@ -410,10 +415,13 @@ export default function SessionSummaryModal({
                       {formatPrice(totalAmount)}
                     </div>
                     <div className="text-sm text-emerald-700 whitespace-nowrap">
-                      {formatPrice(calculatePurchaseTotalTTC())}
+                      {formatPrice(purchaseTotalTTC)}
+                    </div>
+                    <div className="text-sm text-emerald-700 whitespace-nowrap">
+                      {salesCoefficient.toFixed(2)}%
                     </div>
                     <div className="text-sm font-medium text-emerald-800 whitespace-nowrap">
-                      {formatPrice(totalAmount - calculatePurchaseTotalTTC())}
+                      {formatPrice(totalAmount - purchaseTotalTTC)}
                     </div>
                     {location && (
                       <div className="text-sm text-red-700 whitespace-nowrap">
@@ -436,7 +444,7 @@ export default function SessionSummaryModal({
                     <div className="text-sm font-medium text-emerald-800 whitespace-nowrap">
                       {formatPrice(
                         totalAmount - 
-                        calculatePurchaseTotalTTC() - 
+                        purchaseTotalTTC - 
                         (location?.fuelCost || 0) -
                         calculateCBFees() -
                         calculateUrssafFees() -
@@ -446,7 +454,7 @@ export default function SessionSummaryModal({
                     <div className="pt-2 mt-2 border-t border-emerald-200 text-sm font-medium text-emerald-800 whitespace-nowrap">
                       {formatPrice(
                         totalAmount - 
-                        calculatePurchaseTotalTTC() - 
+                        purchaseTotalTTC - 
                         (location?.fuelCost || 0) -
                         calculateCBFees() -
                         calculateUrssafFeesWithoutCash() -
