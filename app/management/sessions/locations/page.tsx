@@ -127,6 +127,7 @@ export default function LocationsPage() {
                 >
                   <option value="market">Marché / Camping</option>
                   <option value="home">Domicile</option>
+                  <option value="circus">Circus</option>
                   <option value="gite_source">Gite Source</option>
                 </select>
               </div>
@@ -195,6 +196,7 @@ export default function LocationsPage() {
                       >
                         <option value="market">Marché / Camping</option>
                         <option value="home">Domicile</option>
+                        <option value="circus">Circus</option>
                         <option value="gite_source">Gite Source</option>
                       </select>
                       <div className="flex flex-col sm:flex-row gap-2">
@@ -217,7 +219,7 @@ export default function LocationsPage() {
                       <span className="text-emerald-800">{location.name}</span>
                       <div className="flex items-center gap-4">
                         <span className="text-sm text-emerald-600">
-                          {location.type === 'home' ? 'Domicile' : location.type === 'gite_source' ? 'Gite Source' : 'Marché / Camping'}
+                          {location.type === 'home' ? 'Domicile' : location.type === 'circus' ? 'Circus' : location.type === 'gite_source' ? 'Gite Source' : 'Marché / Camping'}
                         </span>
                         <span className="text-sm text-emerald-600">
                           Carburant : {location.fuelCost}€

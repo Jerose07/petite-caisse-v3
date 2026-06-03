@@ -5,7 +5,7 @@ export interface Location {
   name: string;
   createdAt: Date;
   fuelCost: number;
-  type?: 'market' | 'home' | 'gite_source';
+  type?: 'market' | 'home' | 'gite_source' | 'circus';
 }
 
 export interface CustomerDetails {
